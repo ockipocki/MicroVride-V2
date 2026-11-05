@@ -31,11 +31,6 @@ public class StudyManager : MonoBehaviour
 
     private void Awake()
     {
-        if (StudyLogger.Instance == null)
-        {
-            Debug.LogError("StudyLogger was not found!");
-            return;
-        }
 
         if (Instance != null && Instance != this)
         {
@@ -47,6 +42,7 @@ public class StudyManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
 
+   
     public void StartStudyForParticipant(int participantID)
     {
         // Study Manager initiates Study Logger which depends on the participant ID
@@ -67,14 +63,8 @@ public class StudyManager : MonoBehaviour
     {
         string sceneName = assignedSequence[currentIndex];
 
-        Debug.Log($"Loading scene: {sceneName}");
         SceneManager.LoadScene(sceneName);
 
-        Debug.Log(
-            $"[StudyManager] Loading scene. " +
-            $"Logger ID: {StudyLogger.Instance?.GetInstanceID()}, " +
-            $"Participant: {StudyLogger.Instance?.participantId}"
-        );
     }
 
     public void CompleteEncounter()

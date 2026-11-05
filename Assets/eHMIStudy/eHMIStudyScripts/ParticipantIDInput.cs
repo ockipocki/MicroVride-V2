@@ -50,8 +50,6 @@ public class ParticipantIDInput : MonoBehaviour
             return;
         }
 
-        Debug.Log("Participant ID: " + participantID);
-
         StudyManager.Instance.StartStudyForParticipant(int.Parse(participantID));
     }
 
