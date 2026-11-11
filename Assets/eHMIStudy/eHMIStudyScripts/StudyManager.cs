@@ -7,27 +7,65 @@ using TMPro;
 
 public class StudyManager : MonoBehaviour
 {
+    [Header("Development Testing")]
+    [SerializeField] private bool debugStartInCurrentScene = false;
+    [SerializeField] private int debugParticipantID = 1;
+
     public static StudyManager Instance { get; private set; }
 
     private string[] assignedSequence;
     private int currentIndex;
-
     private readonly string[][] sequences =
         {
             // Sequence 1
             new[]
             {
-                "SceneA",
-                "SceneB"
+                "EncounterA",
+                "EncounterB"
             },
 
             // Sequence 2
             new[]
             {
-                "SceneB",
-                "SceneA"
+                "EncounterB",
+                "EncounterA"
             },
         };
+
+    private void Start()
+    {
+        // Only the active StudyManager should initialize
+        if (Instance != this)
+            return;
+
+        if (debugStartInCurrentScene)
+        {
+            StartStudyForTesting(debugParticipantID);
+        }
+    }
+
+    public void StartStudyForTesting(int participantID)
+    {
+        int sequenceIndex = (participantID - 1) % sequences.Length;
+
+        assignedSequence = sequences[sequenceIndex];
+
+        // Find the currently open scene in the assigned sequence
+        currentIndex = System.Array.IndexOf(
+            assignedSequence,
+            SceneManager.GetActiveScene().name
+        );
+
+        if (currentIndex == -1)
+        {
+            Debug.LogError("Current scene is not in the assigned sequence!");
+            return;
+        }
+
+        Debug.Log("DEBUG: Starting at " +
+                  assignedSequence[currentIndex] +
+                  " for participant " + participantID);
+    }
 
     private void Awake()
     {

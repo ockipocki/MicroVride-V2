@@ -11,6 +11,11 @@ public class RobotWaypointNavigation : MonoBehaviour
     [SerializeField] private float turnSpeed = 90f;
     [SerializeField] private float waypointThreshold = 0.2f;
 
+    [Header("Waypoint Visualization")]
+    [SerializeField] private Color waypointColor = Color.green;
+    [SerializeField] private Color pathColor = Color.yellow;
+    [SerializeField] private float waypointRadius = 0.2f;
+
     private Rigidbody rb;
     private int currentWaypoint = 0;
 
@@ -68,6 +73,47 @@ public class RobotWaypointNavigation : MonoBehaviour
             rb.position +
             transform.forward * moveSpeed * Time.fixedDeltaTime
         );
+    }
+
+    
+
+    private void OnDrawGizmos()
+    {
+        if (waypoints == null || waypoints.Length == 0)
+            return;
+
+        // Draw waypoint markers
+        Gizmos.color = waypointColor;
+
+        for (int i = 0; i < waypoints.Length; i++)
+        {
+            if (waypoints[i] == null)
+                continue;
+
+            Gizmos.DrawSphere(waypoints[i].position, waypointRadius);
+
+            // Draw waypoint numbers
+            #if UNITY_EDITOR
+                UnityEditor.Handles.Label(
+                    waypoints[i].position + Vector3.up * 0.4f,
+                    "WP " + i
+                );
+            #endif
+        }
+
+        // Draw connecting lines
+        Gizmos.color = pathColor;
+
+        for (int i = 0; i < waypoints.Length - 1; i++)
+        {
+            if (waypoints[i] == null || waypoints[i + 1] == null)
+                continue;
+
+            Gizmos.DrawLine(
+                waypoints[i].position,
+                waypoints[i + 1].position
+            );
+        }
     }
 }
 
