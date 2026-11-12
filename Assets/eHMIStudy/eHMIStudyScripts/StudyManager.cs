@@ -122,10 +122,12 @@ public class StudyManager : MonoBehaviour
 
     private void LoadCurrentScene()
     {
+        // Ensure simulation is running when a scene loads
+        Time.timeScale = 1f;
+
         string sceneName = assignedSequence[currentIndex];
 
         SceneManager.LoadScene(sceneName);
-
     }
 
     public void CompleteEncounter()
@@ -146,4 +148,5 @@ public class StudyManager : MonoBehaviour
 
         LoadCurrentScene();
     }
+
 }
