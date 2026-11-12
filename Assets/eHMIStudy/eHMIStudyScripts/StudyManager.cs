@@ -15,22 +15,45 @@ public class StudyManager : MonoBehaviour
 
     private string[] assignedSequence;
     private int currentIndex;
+    // Balanced Latin Square ordering of encounters to mitigate carryover effect
     private readonly string[][] sequences =
+    {
+        // Sequence 1
+        new[]
         {
-            // Sequence 1
-            new[]
-            {
-                "EncounterA",
-                "EncounterB"
-            },
+            "EncounterA",
+            "EncounterB",
+            "EncounterD",
+            "EncounterC"
+        },
 
-            // Sequence 2
-            new[]
-            {
-                "EncounterB",
-                "EncounterA"
-            },
-        };
+        // Sequence 2
+        new[]
+        {
+            "EncounterB",
+            "EncounterC",
+            "EncounterA",
+            "EncounterD"
+        },
+
+        // Sequence 3
+        new[]
+        {
+            "EncounterC",
+            "EncounterD",
+            "EncounterB",
+            "EncounterA"
+        },
+
+        // Sequence 4
+        new[]
+        {
+            "EncounterD",
+            "EncounterA",
+            "EncounterC",
+            "EncounterB"
+        },
+    };
 
     private void Start()
     {

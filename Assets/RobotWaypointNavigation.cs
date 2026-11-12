@@ -19,12 +19,17 @@ public class RobotWaypointNavigation : MonoBehaviour
     private Rigidbody rb;
     private int currentWaypoint = 0;
 
+    [Header("Waiting")]
+    [SerializeField] private bool[] waitAtWaypoint;
+
+    private bool isWaiting = false;
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
     }
 
-    private void FixedUpdate()
+    /*private void FixedUpdate()
     {
         if (waypoints == null || waypoints.Length == 0)
             return;
@@ -73,9 +78,99 @@ public class RobotWaypointNavigation : MonoBehaviour
             rb.position +
             transform.forward * moveSpeed * Time.fixedDeltaTime
         );
+    }*/
+
+
+    private void FixedUpdate()
+    {
+        // Stay idle until triggered
+        if (isWaiting)
+            return;
+
+        if (waypoints == null || waypoints.Length == 0)
+            return;
+
+        Transform target = waypoints[currentWaypoint];
+
+        if (target == null)
+            return;
+
+        Vector3 direction = target.position - rb.position;
+        direction.y = 0f;
+
+        // Check if waypoint has been reached
+        if (direction.magnitude < waypointThreshold)
+        {
+            // Check whether this waypoint requires waiting
+            if (waitAtWaypoint != null &&
+                currentWaypoint < waitAtWaypoint.Length &&
+                waitAtWaypoint[currentWaypoint])
+            {
+                isWaiting = true;
+
+                // Stop horizontal movement
+                Vector3 velocity = rb.velocity;
+                rb.velocity = new Vector3(0f, velocity.y, 0f);
+
+                return;
+            }
+
+            currentWaypoint++;
+
+            // Stop after the final waypoint
+            if (currentWaypoint >= waypoints.Length)
+            {
+                enabled = false;
+                return;
+            }
+
+            target = waypoints[currentWaypoint];
+
+            if (target == null)
+                return;
+
+            direction = target.position - rb.position;
+            direction.y = 0f;
+        }
+
+        if (direction.sqrMagnitude < 0.001f)
+            return;
+
+        direction.Normalize();
+
+        // Rotate towards target
+        Quaternion targetRotation =
+            Quaternion.LookRotation(direction);
+
+        Quaternion newRotation = Quaternion.RotateTowards(
+            rb.rotation,
+            targetRotation,
+            turnSpeed * Time.fixedDeltaTime
+        );
+
+        rb.MoveRotation(newRotation);
+
+        // Move forward
+        rb.MovePosition(
+            rb.position +
+            transform.forward * moveSpeed * Time.fixedDeltaTime
+        );
+    }
+    public void ResumeNavigation()
+    {
+        if (!isWaiting)
+            return;
+
+        isWaiting = false;
+        currentWaypoint++;
+
+        // Check if the route is finished
+        if (currentWaypoint >= waypoints.Length)
+        {
+            enabled = false;
+        }
     }
 
-    
 
     private void OnDrawGizmos()
     {
