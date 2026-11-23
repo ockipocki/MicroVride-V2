@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.3360223, g: 0.520416, b: 0.5872436, a: 1}
+  m_IndirectSpecularColor: {r: 0.33510083, g: 0.5188989, b: 0.585653, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -23734,10 +23734,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 49645f76a83824b7eb5b8906a20feec8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  footSensorInput: {fileID: 1036262343}
-  segway: {fileID: 1121598092}
-  receiverIP: 172.20.10.5
-  receiverPort: 5678
 --- !u!1001 &229175121
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -103516,8 +103512,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 177601632d77f4f08b357ff3ad291e06, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  listenPort: 4210
-  throttleValue: 0
 --- !u!114 &1036262347
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -112414,12 +112408,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9c2269a155f844245b86495f3729feb8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  segway: {fileID: 1121598092}
-  vehicleSelectionManager: {fileID: 0}
-  dataReceiver: {fileID: 0}
-  maxSpeed: 8
-  maxTurnAngle: 45
-  smoothing: 6
 --- !u!114 &1121598096
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -112432,12 +112420,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 85e964b24f4cc44a6b44493efbb863a7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  segway: {fileID: 1121598092}
-  vehicleSelectionManager: {fileID: 0}
-  dataReceiver: {fileID: 0}
-  maxSpeed: 8
-  maxTurnAngle: 45
-  smoothing: 7
 --- !u!114 &1121598097
 MonoBehaviour:
   m_ObjectHideFlags: 0
