@@ -5452,7 +5452,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3083336692206359842, guid: e8d45845660b31e478d931124e918a6c, type: 3}
       propertyPath: m_Enabled
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3083336692206359843, guid: e8d45845660b31e478d931124e918a6c, type: 3}
       propertyPath: yAxis
@@ -5460,7 +5460,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3083336692206359843, guid: e8d45845660b31e478d931124e918a6c, type: 3}
       propertyPath: m_Enabled
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3083336692206359845, guid: e8d45845660b31e478d931124e918a6c, type: 3}
       propertyPath: m_RootOrder
@@ -43443,7 +43443,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   segway: {fileID: 443737393}
   vehicleSelectionManager: {fileID: 0}
-  maxSpeed: 12
+  maxSpeed: 24
   maxTurnAngle: 35
   throttleDeadzone: 0.08
   yawDeadzoneDeg: 3

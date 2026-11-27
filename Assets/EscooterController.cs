@@ -12,7 +12,7 @@ public class EscooterController : MonoBehaviour
     private VehicleDataReceiver dataReceiver;
 
     [Header("Top-Level Caps")]
-    public float maxSpeed = 12f;
+    public float maxSpeed = 24f;
     public float maxTurnAngle = 30f;
 
     [Header("Input Filtering")]
