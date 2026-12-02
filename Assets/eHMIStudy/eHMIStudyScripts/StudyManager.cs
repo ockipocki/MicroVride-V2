@@ -21,9 +21,9 @@ public class StudyManager : MonoBehaviour
         // Sequence 1
         new[]
         {
-            "EncounterA",
-            "EncounterB",
-            "EncounterD",
+            "NarrowEncounterOPT",
+            "EncounterBOPT",
+            "EncounterCOPT",
             "EncounterC"
         },
 

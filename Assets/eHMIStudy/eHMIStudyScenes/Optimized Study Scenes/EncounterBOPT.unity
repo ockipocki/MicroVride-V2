@@ -44272,14 +44272,14 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 443737391}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1a9796e1da9714761b8c418cddca91fe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   segway: {fileID: 443737393}
   vehicleSelectionManager: {fileID: 0}
-  maxSpeed: 24
+  maxSpeed: 18
   maxTurnAngle: 35
   throttleDeadzone: 0.08
   yawDeadzoneDeg: 3
@@ -44300,7 +44300,7 @@ MonoBehaviour:
   smoothing: 5
   turnGain: 1
   requireThrottleToMove: 1
-  idleBrakePerSec: 3
+  idleBrakePerSec: 30
   minSpeedForLean: 0.8
   allowTurnWhenStationary: 1
   environmentLayers:
@@ -44371,7 +44371,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 443737391}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 801682e101ba228439d22617b3258754, type: 3}
   m_Name: 
