@@ -2152,6 +2152,8 @@ MonoBehaviour:
   jointR: {fileID: 3083336693312920596}
   centerOfMass: {fileID: 3083336692178084548}
   bodyCenterOfMass: {fileID: 3083336692049210909}
+  blackoutObject: {fileID: 0}
+  blackoutDuration: 1
   targetIncline: 0
   forwardAcc: 0
   wheelbase: 0

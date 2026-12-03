@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.18028301, g: 0.22571309, b: 0.30692127, a: 1}
+  m_IndirectSpecularColor: {r: 0.18028378, g: 0.22571412, b: 0.30692285, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -1409,6 +1409,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2103645333936096930, guid: e8d45845660b31e478d931124e918a6c, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2229198783920874429, guid: e8d45845660b31e478d931124e918a6c, type: 3}
       propertyPath: m_Layer
       value: 0
@@ -1625,6 +1629,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3083336692239939832, guid: e8d45845660b31e478d931124e918a6c, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3083336692278580935, guid: e8d45845660b31e478d931124e918a6c, type: 3}
       propertyPath: m_Layer
       value: 0
@@ -1653,6 +1661,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3083336692396014036, guid: e8d45845660b31e478d931124e918a6c, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3083336692413672981, guid: e8d45845660b31e478d931124e918a6c, type: 3}
       propertyPath: m_Layer
       value: 0
@@ -1667,10 +1679,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3083336692797190957, guid: e8d45845660b31e478d931124e918a6c, type: 3}
       propertyPath: m_Enabled
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3083336692797190995, guid: e8d45845660b31e478d931124e918a6c, type: 3}
       propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3083336692797190995, guid: e8d45845660b31e478d931124e918a6c, type: 3}
+      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3083336692813928659, guid: e8d45845660b31e478d931124e918a6c, type: 3}
@@ -1727,10 +1743,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3083336693632560784, guid: e8d45845660b31e478d931124e918a6c, type: 3}
       propertyPath: m_Enabled
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3083336693632560791, guid: e8d45845660b31e478d931124e918a6c, type: 3}
       propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3083336693632560791, guid: e8d45845660b31e478d931124e918a6c, type: 3}
+      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3083336693643797940, guid: e8d45845660b31e478d931124e918a6c, type: 3}
@@ -1945,6 +1965,10 @@ PrefabInstance:
       propertyPath: m_RequestedTrackingOriginMode
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 7943647046099685174, guid: e8d45845660b31e478d931124e918a6c, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7952577538497773602, guid: e8d45845660b31e478d931124e918a6c, type: 3}
       propertyPath: m_Layer
       value: 0
@@ -2011,6 +2035,93 @@ Camera:
   m_CorrespondingSourceObject: {fileID: 6750284156122052053, guid: e8d45845660b31e478d931124e918a6c, type: 3}
   m_PrefabInstance: {fileID: 1495839248}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1614029440
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1614029441}
+  - component: {fileID: 1614029443}
+  - component: {fileID: 1614029442}
+  m_Layer: 0
+  m_Name: EventSystem
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1614029441
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1614029440}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1574547133}
+  m_RootOrder: 3
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1614029442
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1614029440}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab68ce6587aab0146b8dabefbd806791, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_SendPointerHoverToParent: 1
+  m_ClickSpeed: 0.3
+  m_MoveDeadzone: 0.6
+  m_RepeatDelay: 0.5
+  m_RepeatRate: 0.1
+  m_TrackedDeviceDragThresholdMultiplier: 1.4
+  m_TrackedScrollDeltaMultiplier: 5
+  m_ActiveInputMode: 0
+  m_MaxTrackedDeviceRaycastDistance: 1000
+  m_EnableXRInput: 1
+  m_EnableMouseInput: 1
+  m_EnableTouchInput: 1
+  m_PointAction: {fileID: 0}
+  m_LeftClickAction: {fileID: 0}
+  m_MiddleClickAction: {fileID: 0}
+  m_RightClickAction: {fileID: 0}
+  m_ScrollWheelAction: {fileID: 0}
+  m_NavigateAction: {fileID: 0}
+  m_SubmitAction: {fileID: 0}
+  m_CancelAction: {fileID: 0}
+  m_EnableBuiltinActionsAsFallback: 1
+  m_EnableGamepadInput: 1
+  m_EnableJoystickInput: 1
+  m_HorizontalAxis: Horizontal
+  m_VerticalAxis: Vertical
+  m_SubmitButton: Submit
+  m_CancelButton: Cancel
+--- !u!114 &1614029443
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1614029440}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76c392e42b5098c458856cdf6ecaaaa1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_FirstSelected: {fileID: 0}
+  m_sendNavigationEvents: 1
+  m_DragThreshold: 10
 --- !u!1 &1845953966 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3083336692206359850, guid: e8d45845660b31e478d931124e918a6c, type: 3}
@@ -2046,8 +2157,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   segway: {fileID: 1845953968}
   vehicleSelectionManager: {fileID: 0}
-  maxSpeed: 18
-  maxTurnAngle: 30
+  maxSpeed: 12
+  maxTurnAngle: 35
   throttleDeadzone: 0.08
   yawDeadzoneDeg: 3
   steerAxis: 0
@@ -2058,16 +2169,16 @@ MonoBehaviour:
   throttleExpo: 0.35
   yawExpo: 0.4
   speedFilter: 6
-  turnFilter: 8
+  turnFilter: 6
   speedSlewPerSec: 6
   turnSlewPerSec: 120
-  minSteerScaleAtHighSpeed: 0.45
-  steerTightenStartSpeed: 4
-  steerTightenEndSpeed: 12
+  minSteerScaleAtHighSpeed: 0.75
+  steerTightenStartSpeed: 6
+  steerTightenEndSpeed: 14
   smoothing: 5
-  turnGain: 1.5
+  turnGain: 1
   requireThrottleToMove: 1
-  idleBrakePerSec: 3
+  idleBrakePerSec: 300
   minSpeedForLean: 0.8
   allowTurnWhenStationary: 0
   environmentLayers:

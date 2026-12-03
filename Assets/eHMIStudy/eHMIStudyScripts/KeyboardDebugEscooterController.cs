@@ -165,13 +165,14 @@ public class KeyboardDebugEscooterController : MonoBehaviour
             rawThrottle = Mathf.Clamp01(dataReceiver.throttle);
             rawAxisDeg = ReadSteerAxisDeg();
         }
-
+        Debug.Log("Raw throttle from keyboard: " + rawThrottle);
         // Both input sources use the same zero/invert logic.
         float rawYawDeg = (rawAxisDeg - steerZeroDeg) * (invertSteer ? -1f : 1f);
 
         // -------- 2) Apply deadzones
         bool throttleActive = rawThrottle >= throttleDeadzone;
         float th = throttleActive ? Remap01(rawThrottle, throttleDeadzone, 1f) : 0f;
+        Debug.Log("th: " + th);
         float yawDeg = ApplyDeadzoneSigned(rawYawDeg, yawDeadzoneDeg);
 
         // -------- 3) Normalize yaw by sensitivity
@@ -179,6 +180,8 @@ public class KeyboardDebugEscooterController : MonoBehaviour
 
         // -------- 4) Expo curves
         th = ApplyExpo01(th, throttleExpo);
+        Debug.Log("th expo: " + th);
+
         yawNorm = ApplyExpoSigned(yawNorm, yawExpo);
 
         // -------- 5) Targets (pre-filter)
@@ -191,6 +194,8 @@ public class KeyboardDebugEscooterController : MonoBehaviour
         {
             targetVelocity = th * maxSpeed;
         }
+        Debug.Log("target vel: " + targetVelocity);
+
 
         // Speed-scaled steering (reduce turn as speed rises).
         float speedNow = Mathf.Abs(segway.getVelosity());
@@ -234,7 +239,7 @@ public class KeyboardDebugEscooterController : MonoBehaviour
             cmdSpeed = Mathf.Lerp(cmdSpeed, targetVelocity, Time.deltaTime * speedFilter);
             cmdSpeed = MoveTowardsPerSec(cmdSpeed, targetVelocity, speedSlewPerSec, Time.deltaTime);
         }
-
+        Debug.Log("cmdSpeed: " + cmdSpeed);
         cmdTurn = Mathf.Lerp(cmdTurn, targetTurn, Time.deltaTime * turnFilter);
         cmdTurn = MoveTowardsPerSec(cmdTurn, targetTurn, turnSlewPerSec, Time.deltaTime);
 
@@ -261,6 +266,8 @@ public class KeyboardDebugEscooterController : MonoBehaviour
             outVelocity = (!throttleActive && requireThrottleToMove)
                 ? Mathf.MoveTowards(segway.getVelosity(), 0f, idleBrakePerSec * Time.deltaTime)
                 : Mathf.Lerp(segway.getVelosity(), cmdSpeed, Time.deltaTime * smoothing);
+            Debug.Log("throttle and req throttle: " + (!throttleActive && requireThrottleToMove));
+
         }
 
         float outTurn = Mathf.Lerp(segway.targetIncline, cmdTurn, Time.deltaTime * smoothing);
