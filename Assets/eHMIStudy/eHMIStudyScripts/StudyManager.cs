@@ -21,37 +21,37 @@ public class StudyManager : MonoBehaviour
         // Sequence 1
         new[]
         {
-            "NarrowEncounterOPT",
-            "EncounterBOPT",
-            "EncounterCOPT",
-            "EncounterC"
+            "SidewalkEncounterOPT",
+            "TSectionEncounterOPT",
+            "TurningEncounterOPT",
+            "NarrowEncounterOPT"
         },
 
         // Sequence 2
         new[]
         {
-            "EncounterB",
-            "EncounterC",
-            "EncounterA",
-            "EncounterD"
+            "TSectionEncounterOPT",
+            "NarrowEncounterOPT",
+            "SidewalkEncounterOPT",
+            "TurningEncounterOPT"
         },
 
         // Sequence 3
         new[]
         {
-            "EncounterC",
-            "EncounterD",
-            "EncounterB",
-            "EncounterA"
+            "NarrowEncounterOPT",
+            "TurningEncounterOPT",
+            "TSectionEncounterOPT",
+            "SidewalkEncounterOPT"
         },
 
         // Sequence 4
         new[]
         {
-            "EncounterD",
-            "EncounterA",
-            "EncounterC",
-            "EncounterB"
+            "TurningEncounterOPT",
+            "SidewalkEncounterOPT",
+            "NarrowEncounterOPT",
+            "TSectionEncounterOPT"
         },
     };
 
