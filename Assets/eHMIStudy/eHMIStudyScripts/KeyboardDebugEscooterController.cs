@@ -265,6 +265,12 @@ public class KeyboardDebugEscooterController : MonoBehaviour
 
         float outTurn = Mathf.Lerp(segway.targetIncline, cmdTurn, Time.deltaTime * smoothing);
 
+        Debug.Log(
+            $"Throttle: {rawThrottle:F3}, " +
+            $"Braking: {!throttleActive && requireThrottleToMove && !useDebugSpeed}, " +
+            $"Current speed: {segway.getVelosity():F2}, " +
+            $"Requested speed: {outVelocity:F2}"
+        );
         segway.setVelocity(outVelocity);
         segway.setSideIncline(outTurn);
 
