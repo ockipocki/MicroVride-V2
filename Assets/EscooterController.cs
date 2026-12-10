@@ -265,6 +265,7 @@ public class EscooterController : MonoBehaviour
     void OnCollisionEnter(Collision collision)
     {
         if (collision.collider.gameObject.layer == coinsLayer) return; // ignore coins layer
+        if (collision.gameObject.CompareTag("Ending")) return; // ignore scene end area collider
 
         segway.TriggerCollisionBlackout();
 
@@ -292,6 +293,8 @@ public class EscooterController : MonoBehaviour
     void OnTriggerEnter(Collider other)
     {
         if (other.gameObject.layer == coinsLayer) return; // ignore coins layer
+
+        if (other.CompareTag("Ending")) return;           // ignore ending collider
 
         segway.TriggerCollisionBlackout();
 

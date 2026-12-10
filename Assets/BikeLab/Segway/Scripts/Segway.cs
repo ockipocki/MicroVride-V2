@@ -63,8 +63,20 @@ namespace VK.BikeLab.Segway
                 getup();
         }
 
+        //public void TriggerCollisionBlackout()
+        //{
+        //    if (blackoutRoutine != null)
+        //        StopCoroutine(blackoutRoutine);
+
+        //    blackoutRoutine = StartCoroutine(CollisionBlackoutRoutine());
+        //}
         public void TriggerCollisionBlackout()
         {
+            Debug.LogWarning(
+                "BLACKOUT TRIGGERED BY:\n" +
+                System.Environment.StackTrace
+            );
+
             if (blackoutRoutine != null)
                 StopCoroutine(blackoutRoutine);
 
