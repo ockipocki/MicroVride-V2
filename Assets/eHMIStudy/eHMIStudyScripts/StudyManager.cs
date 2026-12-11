@@ -21,6 +21,7 @@ public class StudyManager : MonoBehaviour
         // Sequence 1
         new[]
         {
+            //"Training",
             "SidewalkEncounterOPT",
             "TSectionEncounterOPT",
             "TurningEncounterOPT",
@@ -30,6 +31,7 @@ public class StudyManager : MonoBehaviour
         // Sequence 2
         new[]
         {
+            //"Training",
             "TSectionEncounterOPT",
             "NarrowEncounterOPT",
             "SidewalkEncounterOPT",
@@ -39,6 +41,7 @@ public class StudyManager : MonoBehaviour
         // Sequence 3
         new[]
         {
+            //"Training",
             "NarrowEncounterOPT",
             "TurningEncounterOPT",
             "TSectionEncounterOPT",
@@ -48,6 +51,7 @@ public class StudyManager : MonoBehaviour
         // Sequence 4
         new[]
         {
+            //"Training",
             "TurningEncounterOPT",
             "SidewalkEncounterOPT",
             "NarrowEncounterOPT",
