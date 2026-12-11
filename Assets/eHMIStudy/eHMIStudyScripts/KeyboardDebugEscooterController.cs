@@ -325,6 +325,9 @@ public class KeyboardDebugEscooterController : MonoBehaviour
     // ------- Collision handling: upright + short recovery + logging -------
     void OnCollisionEnter(Collision collision)
     {
+        if (!isActiveAndEnabled) // deactivated scripts can still run collision and trigger methods, this disables that...
+            return;
+
         if (collision.collider.gameObject.layer == coinsLayer) return;
 
         segway.TriggerCollisionBlackout();
@@ -351,6 +354,9 @@ public class KeyboardDebugEscooterController : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
+        if (!isActiveAndEnabled)    // deactivated scripts can still run collision and trigger methods, this disables that...
+            return;
+
         if (other.gameObject.layer == coinsLayer) return;
 
         segway.TriggerCollisionBlackout();
