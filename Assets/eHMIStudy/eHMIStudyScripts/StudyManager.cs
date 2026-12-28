@@ -16,49 +16,123 @@ public class StudyManager : MonoBehaviour
     private string[] assignedSequence;
     private int currentIndex;
     // Balanced Latin Square ordering of encounters to mitigate carryover effect
+    //private readonly string[][] sequences =
+    //{
+    //    // Sequence 1
+    //    new[]
+    //    {
+    //        //"Training",
+    //        "SidewalkEncounterOPT",
+    //        "TSectionEncounterOPT",
+    //        "TurningEncounterOPT",
+    //        "NarrowEncounterOPT"
+    //    },
+
+    //    // Sequence 2
+    //    new[]
+    //    {
+    //        //"Training",
+    //        "TSectionEncounterOPT",
+    //        "NarrowEncounterOPT",
+    //        "SidewalkEncounterOPT",
+    //        "TurningEncounterOPT"
+    //    },
+
+    //    // Sequence 3
+    //    new[]
+    //    {
+    //        //"Training",
+    //        "NarrowEncounterOPT",
+    //        "TurningEncounterOPT",
+    //        "TSectionEncounterOPT",
+    //        "SidewalkEncounterOPT"
+    //    },
+
+    //    // Sequence 4
+    //    new[]
+    //    {
+    //        //"Training",
+    //        "TurningEncounterOPT",
+    //        "SidewalkEncounterOPT",
+    //        "NarrowEncounterOPT",
+    //        "TSectionEncounterOPT"
+    //    },
+
+    //};
     private readonly string[][] sequences =
     {
         // Sequence 1
         new[]
         {
-            //"Training",
-            "SidewalkEncounterOPT",
-            "TSectionEncounterOPT",
-            "TurningEncounterOPT",
-            "NarrowEncounterOPT"
+            "SidewalkEncounterWalk",    "SidewalkEncounterOPT",
+            "TSectionEncounterOPT", "TSectionEncounterWalk",
+            "TurningEncounterWalk",     "TurningEncounterOPT",
+            "NarrowEncounterOPT",   "NarrowEncounterWalk"
         },
 
         // Sequence 2
         new[]
         {
-            //"Training",
-            "TSectionEncounterOPT",
-            "NarrowEncounterOPT",
-            "SidewalkEncounterOPT",
-            "TurningEncounterOPT"
+            "SidewalkEncounterOPT", "SidewalkEncounterWalk",
+            "TSectionEncounterWalk",    "TSectionEncounterOPT",
+            "TurningEncounterOPT",  "TurningEncounterWalk",
+            "NarrowEncounterWalk",      "NarrowEncounterOPT"
         },
 
         // Sequence 3
         new[]
         {
-            //"Training",
-            "NarrowEncounterOPT",
-            "TurningEncounterOPT",
-            "TSectionEncounterOPT",
-            "SidewalkEncounterOPT"
+            "TSectionEncounterWalk",    "TSectionEncounterOPT",
+            "NarrowEncounterOPT",   "NarrowEncounterWalk",
+            "SidewalkEncounterWalk",    "SidewalkEncounterOPT",
+            "TurningEncounterOPT",  "TurningEncounterWalk"
         },
 
         // Sequence 4
         new[]
         {
-            //"Training",
-            "TurningEncounterOPT",
-            "SidewalkEncounterOPT",
-            "NarrowEncounterOPT",
-            "TSectionEncounterOPT"
+            "TSectionEncounterOPT", "TSectionEncounterWalk",
+            "NarrowEncounterWalk",      "NarrowEncounterOPT",
+            "SidewalkEncounterOPT", "SidewalkEncounterWalk",
+            "TurningEncounterWalk",     "TurningEncounterOPT"
         },
-    };
 
+        // Sequence 5
+        new[]
+        {
+            "NarrowEncounterWalk",      "NarrowEncounterOPT",
+            "TurningEncounterOPT",  "TurningEncounterWalk",
+            "TSectionEncounterWalk",    "TSectionEncounterOPT",
+            "SidewalkEncounterOPT", "SidewalkEncounterWalk"
+        },
+
+        // Sequence 6
+        new[]
+        {
+            "NarrowEncounterOPT",   "NarrowEncounterWalk",
+            "TurningEncounterWalk",     "TurningEncounterOPT",
+            "TSectionEncounterOPT", "TSectionEncounterWalk",
+            "SidewalkEncounterWalk",    "SidewalkEncounterOPT"
+        },
+
+        // Sequence 7
+        new[]
+        {
+            "TurningEncounterWalk",     "TurningEncounterOPT",
+            "SidewalkEncounterOPT", "SidewalkEncounterWalk",
+            "NarrowEncounterWalk",      "NarrowEncounterOPT",
+            "TSectionEncounterOPT", "TSectionEncounterWalk"
+        },
+
+        // Sequence 8
+        new[]
+        {
+            "TurningEncounterOPT",  "TurningEncounterWalk",
+            "SidewalkEncounterWalk",    "SidewalkEncounterOPT",
+            "NarrowEncounterOPT",   "NarrowEncounterWalk",
+            "TSectionEncounterWalk",    "TSectionEncounterOPT"
+        }
+};
     private void Start()
     {
         // Only the active StudyManager should initialize
