@@ -7,10 +7,8 @@ public class EncounterCompletionController : MonoBehaviour
     [Header("Completion Screen")]
     [SerializeField] private GameObject completionScreen;
 
-    [Header("Settings")]
-    [SerializeField] private float delay = 5f;
-
     private bool isCompleting = false;
+    private bool continueClicked = false;
 
     public void FinishEncounter()
     {
@@ -23,20 +21,28 @@ public class EncounterCompletionController : MonoBehaviour
 
     private IEnumerator CompleteEncounterRoutine()
     {
+        // Reset button state
+        continueClicked = false;
+
         // Freeze the simulation
         Time.timeScale = 0f;
 
         // Display completion screen
         completionScreen.SetActive(true);
 
-        // Wait for 5 real-world seconds
-        yield return new WaitForSecondsRealtime(delay);
+        // Wait until the button is clicked
+        yield return new WaitUntil(() => continueClicked);
 
         // Resume time
         Time.timeScale = 1f;
 
         // Load the next encounter
         StudyManager.Instance.CompleteEncounter();
+    }
+
+    public void OnContinueClicked()
+    {
+        continueClicked = true;
     }
 }
 
