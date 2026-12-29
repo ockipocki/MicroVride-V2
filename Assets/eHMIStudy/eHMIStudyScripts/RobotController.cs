@@ -23,6 +23,8 @@ public class RobotController : MonoBehaviour
     private float steeringInput;
     private float currentSpeed;
 
+    private NarrowPath currentNarrowPath;
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
@@ -116,6 +118,25 @@ public class RobotController : MonoBehaviour
         throttleInput = 1f;
         steeringInput = 0f;
         isMoving = true;
+    }
+
+    // --- Narrow Path Logic
+    // Entering and exiting narrow paths updates currentNarrowPath.
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.TryGetComponent(out NarrowPath narrowPath))
+        {
+            currentNarrowPath = narrowPath;
+        }
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        if (other.TryGetComponent(out NarrowPath narrowPath)
+            && narrowPath == currentNarrowPath)
+        {
+            currentNarrowPath = null;
+        }
     }
 }
 

@@ -89,6 +89,7 @@ public class EscooterController : MonoBehaviour
     private float recoverUntil = -1f;
     private Vector3 lastHitNormal = Vector3.zero;
     private int coinsLayer = -1;
+    private int narrowPathLayer = -1;
     // ---------------------------------------------------------
 
     private bool controllerEnabled = false;
@@ -112,6 +113,7 @@ public class EscooterController : MonoBehaviour
             EnableControl(true);
 
         coinsLayer = LayerMask.NameToLayer("Coins"); // coins are on a LAYER, not tag
+        narrowPathLayer = LayerMask.NameToLayer("NarrowPath");
     }
 
     public void EnableControl(bool enable) => controllerEnabled = enable;
@@ -265,6 +267,8 @@ public class EscooterController : MonoBehaviour
     void OnCollisionEnter(Collision collision)
     {
         if (collision.collider.gameObject.layer == coinsLayer) return; // ignore coins layer
+        if (collision.collider.gameObject.layer == narrowPathLayer) return; // ignore coins layer
+
         if (collision.gameObject.CompareTag("Ending")) return; // ignore scene end area collider
 
         segway.TriggerCollisionBlackout();
@@ -293,7 +297,7 @@ public class EscooterController : MonoBehaviour
     void OnTriggerEnter(Collider other)
     {
         if (other.gameObject.layer == coinsLayer) return; // ignore coins layer
-
+        if (other.gameObject.layer == narrowPathLayer) return; // ignore coins layer
         if (other.CompareTag("Ending")) return;           // ignore ending collider
 
         segway.TriggerCollisionBlackout();
